@@ -98,6 +98,9 @@ chmod +x scripts/*.sh
 
 ### C. Run SQLite Benchmark (Target: 15,000+ Users)
 ```bash
+# Pure C# native database seeder (replaces Python seeder):
+dotnet run -c Release -f net10.0 -- --seed 500000 twitter_bench.db
+
 ./scripts/run_benchmark.sh sqlite 15000
 ```
 

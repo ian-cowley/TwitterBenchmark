@@ -3,6 +3,14 @@ using TwitterBenchmark;
 using TwitterBenchmark.Data;
 using TwitterBenchmark.Models;
 
+if (args.Length > 0 && args[0].Equals("--seed", StringComparison.OrdinalIgnoreCase))
+{
+    int count = args.Length > 1 && int.TryParse(args[1], out int parsedCount) ? parsedCount : 500_000;
+    string dbPath = args.Length > 2 ? args[2] : "twitter_bench.db";
+    Environment.ExitCode = SqliteSeeder.Seed(count, dbPath);
+    return;
+}
+
 var builder = WebApplication.CreateSlimBuilder(args);
 
 // Configure zero-allocation Source-Generated JSON

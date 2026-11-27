@@ -18,6 +18,7 @@
 
     <PackageReference Include="Npgsql" Version="9.0.2" Condition="'$(TargetFramework)' == 'net9.0' or '$(TargetFramework)' == 'net10.0'" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.2" Condition="'$(TargetFramework)' == 'net9.0' or '$(TargetFramework)' == 'net10.0'" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.13" />
   </ItemGroup>
 
 </Project>
